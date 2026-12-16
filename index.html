@@ -158,6 +158,7 @@
     <div class="controls">
       <select id="topicSelect">
         <option value="all">ทั้งหมด 7 เรื่อง (140 ข้อ)</option>
+        <option value="random30">สุ่ม 30 ข้อ (จากทั้งหมด 7 เรื่อง)</option>
       </select>
       <button class="btn" onclick="gradeQuiz()">ตรวจคำตอบ</button>
       <button class="btn btn-secondary" onclick="resetQuiz()">ทำใหม่</button>
@@ -187,14 +188,28 @@
       topicSelect.appendChild(opt);
     });
 
+    let currentList = [];
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
     function getFiltered() {
       const val = topicSelect.value;
-      return val === "all" ? QUIZ_DATA : QUIZ_DATA.filter(q => q.topic === val);
+      if (val === "all") return QUIZ_DATA;
+      if (val === "random30") return shuffle(QUIZ_DATA).slice(0, 30);
+      return QUIZ_DATA.filter(q => q.topic === val);
     }
 
     function renderQuiz() {
       scoreBox.style.display = "none";
-      const list = getFiltered();
+      currentList = getFiltered();
+      const list = currentList;
       quizContainer.innerHTML = "";
       list.forEach((item, idx) => {
         const card = document.createElement("div");
@@ -236,7 +251,7 @@
     }
 
     function gradeQuiz() {
-      const list = getFiltered();
+      const list = currentList;
       let score = 0;
       list.forEach(item => {
         const card = document.querySelector(`.q-card[data-qid="${item.id}"]`);
