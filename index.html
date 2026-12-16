@@ -160,7 +160,7 @@
         <option value="all">ทั้งหมด 7 เรื่อง (140 ข้อ)</option>
         <option value="random30">สุ่ม 30 ข้อ (จากทั้งหมด 7 เรื่อง)</option>
       </select>
-      <button class="btn" onclick="gradeQuiz()">ตรวจคำตอบ</button>
+      <button class="btn" onclick="showAnswers()">เฉลย</button>
       <button class="btn btn-secondary" onclick="resetQuiz()">ทำใหม่</button>
     </div>
 
@@ -168,7 +168,7 @@
     <div id="quizContainer"></div>
 
     <div class="footer-actions">
-      <button class="btn" onclick="gradeQuiz()">ตรวจคำตอบ</button>
+      <button class="btn" onclick="gradeQuiz()">ส่งคำตอบ</button>
       <button class="btn btn-secondary" onclick="resetQuiz()">ทำใหม่</button>
     </div>
   </div>
@@ -247,6 +247,15 @@
         });
         card.appendChild(optsDiv);
         quizContainer.appendChild(card);
+      });
+    }
+
+    function showAnswers() {
+      currentList.forEach(item => {
+        const card = document.querySelector(`.q-card[data-qid="${item.id}"]`);
+        const opts = card.querySelectorAll("label.opt");
+        opts.forEach(o => o.classList.remove("correct", "wrong"));
+        opts[item.ans].classList.add("correct");
       });
     }
 
