@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เฉลยคำตอบ 140 ข้อ - วิชาขนส่งทางอากาศ</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #143d66;
+      --primary-light: #e8f0f8;
+      --ok: #0b5394;
+      --text: #1f2937;
+      --border: #d1d5db;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans Thai", "Tahoma", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+    header p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+    .top-right-link {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+    .top-right-link:hover {
+      background: rgba(255,255,255,0.28);
+    }
+    .container {
+      max-width: 820px;
+      margin: 16px auto;
+      padding: 0 12px 60px;
+    }
+    h2.topic-title {
+      font-size: 1.05rem;
+      color: var(--primary);
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin: 20px 0 10px;
+    }
+    .qa-card {
+      background: var(--card);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .q {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .a {
+      color: var(--ok);
+      font-weight: 600;
+      margin-left: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="top-right-link">กลับหน้าแบบทดสอบ</a>
+    <h1>เฉลยคำตอบ วิชาขนส่งทางอากาศ (140 ข้อ)</h1>
+    <p>หลักสูตรนายสิบชั้นต้น เหล่า ขส. รุ่นที่ 6 | รวมทั้งหมด 7 เรื่อง</p>
+  </header>
+
+  <div class="container" id="answersContainer"></div>
+
+  <script src="questions.js"></script>
+  <script>
+    const labels = ["ก", "ข", "ค", "ง"];
+    const container = document.getElementById("answersContainer");
+    const topics = [...new Set(QUIZ_DATA.map(q => q.topic))];
+
+    topics.forEach(topic => {
+      const h2 = document.createElement("h2");
+      h2.className = "topic-title";
+      h2.textContent = topic;
+      container.appendChild(h2);
+
+      const list = QUIZ_DATA.filter(q => q.topic === topic);
+      list.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "qa-card";
+
+        const qDiv = document.createElement("div");
+        qDiv.className = "q";
+        qDiv.textContent = `${idx + 1}. ${item.q}`;
+
+        const aDiv = document.createElement("div");
+        aDiv.className = "a";
+        aDiv.textContent = `คำตอบ: ${labels[item.ans]}. ${item.options[item.ans]}`;
+
+        card.appendChild(qDiv);
+        card.appendChild(aDiv);
+        container.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>
