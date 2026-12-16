@@ -252,6 +252,25 @@
 
     function gradeQuiz() {
       const list = currentList;
+      let unanswered = 0;
+      let firstUnansweredCard = null;
+      list.forEach(item => {
+        const card = document.querySelector(`.q-card[data-qid="${item.id}"]`);
+        const selected = card.querySelector(`input[name="q_${item.id}"]:checked`);
+        if (!selected) {
+          unanswered++;
+          if (!firstUnansweredCard) firstUnansweredCard = card;
+        }
+      });
+
+      if (unanswered > 0) {
+        alert(`กรุณาตอบให้ครบทุกข้อก่อนส่งคำตอบ (ยังเหลืออีก ${unanswered} ข้อ)`);
+        if (firstUnansweredCard) {
+          firstUnansweredCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        return;
+      }
+
       let score = 0;
       list.forEach(item => {
         const card = document.querySelector(`.q-card[data-qid="${item.id}"]`);
