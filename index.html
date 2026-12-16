@@ -46,21 +46,22 @@
       font-size: 0.85rem;
       opacity: 0.9;
     }
-    .top-right-link {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: rgba(255,255,255,0.18);
+    .bottom-right-link {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      background: var(--primary);
       color: #fff;
       text-decoration: none;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 0.82rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
       font-weight: 600;
-      border: 1px solid rgba(255,255,255,0.35);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+      z-index: 20;
     }
-    .top-right-link:hover {
-      background: rgba(255,255,255,0.28);
+    .bottom-right-link:hover {
+      opacity: 0.92;
     }
     .container {
       max-width: 820px;
@@ -166,16 +167,17 @@
 </head>
 <body>
   <header>
-    <a href="answers.html" target="_blank" class="top-right-link">เฉลยคำตอบ 140 ข้อ</a>
     <h1>แบบทดสอบ วิชาขนส่งทางอากาศ</h1>
     <p>หลักสูตรนายสิบชั้นต้น เหล่า ขส. รุ่นที่ 6 (7 เรื่อง 140 ข้อ)</p>
   </header>
 
+  <a href="answers.html" target="_blank" class="bottom-right-link">เฉลยคำตอบ 140 ข้อ</a>
+
   <div class="container">
     <div class="controls">
       <select id="topicSelect">
-        <option value="all">ทั้งหมด 7 เรื่อง (140 ข้อ)</option>
         <option value="random30">สุ่ม 30 ข้อ (จากทั้งหมด 7 เรื่อง)</option>
+        <option value="all">ทั้งหมด 7 เรื่อง (140 ข้อ)</option>
       </select>
       <button class="btn" onclick="showAnswers()">เฉลย</button>
       <button class="btn btn-secondary" onclick="resetQuiz()">ทำใหม่</button>
